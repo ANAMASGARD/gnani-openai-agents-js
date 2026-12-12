@@ -1,9 +1,42 @@
 # Gnani OpenAI Agents JS
 
-Independent TypeScript integration for the OpenAI Agents SDK. This repository builds the
-`gnani-openai-agents` npm package for server-side JavaScript and TypeScript.
+Use Evon v3.5 with the OpenAI Agents SDK, transcribe speech with Prisma, and
+generate audio with Timbre. The three adapters work independently or together
+in a turn-based voice agent. This is an independent server-side integration.
 
-See the [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [development instructions](CONTRIBUTING.md).
+| Model                | Interfaces                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| Evon v3.5            | Chat Completions, streamed tokens, tools, handoffs, sessions and structured output |
+| Prisma v2.5 and v3.0 | REST, realtime WebSocket                                                           |
+| Timbre v2.5 and v3.0 | REST, SSE, realtime WebSocket                                                      |
+
+## Install
+
+Use Node 22.12 or newer, Bun or Deno. ESM and CommonJS builds include TypeScript
+declarations. Before public release, build a local archive and install it in your app.
+
+```sh
+# In this checkout, using Node 24
+npm ci
+npm run build
+npm pack
+
+# In the consuming project, using the archive path
+npm install /path/to/gnani-openai-agents-0.1.0.tgz @openai/agents@^0.23.2 zod@^4.6.7
+```
+
+Once version 0.1.0 is available on npm, choose one of these commands.
+
+```sh
+npm install gnani-openai-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
+pnpm add gnani-openai-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
+yarn add gnani-openai-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
+bun add gnani-openai-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
+deno add npm:gnani-openai-agents@0.1.0 npm:@openai/agents@^0.23.2 npm:zod@^4.6.7
+```
+
+See the [tested runtimes and Deno permissions](https://github.com/ANAMASGARD/gnani-openai-agents-js/blob/main/docs/compatibility.md).
+Keep credentials on the server. All real requests use your Gnani account and can incur charges.
 
 ## Evon
 
@@ -37,4 +70,36 @@ Iterate `tts.stream(text)` for progressive mono PCM16 playback or use
 
 Create one `GnaniVoicePipeline({agent, stt, tts})` per conversation. The constructor
 uses a private memory session and a tracing-disabled runner by default. Supply an
-explicit model on every agent, including handoff targets. See the [examples](examples/README.md).
+explicit model on every agent, including handoff targets. See the [examples](https://github.com/ANAMASGARD/gnani-openai-agents-js/tree/main/examples).
+
+```js
+import { Agent } from "@openai/agents";
+import { readFile, writeFile } from "node:fs/promises";
+import {
+  createGnaniEvonModel,
+  encodeWav,
+  GnaniSTT,
+  GnaniTTS,
+  GnaniVoicePipeline,
+} from "gnani-openai-agents";
+
+const voice = new GnaniVoicePipeline({
+  agent: new Agent({ name: "Tutor", model: await createGnaniEvonModel() }),
+  stt: new GnaniSTT(),
+  tts: new GnaniTTS({ transport: "sse" }),
+});
+const reply = await voice.run({ data: await readFile("question.pcm"), sampleRate: 16000 });
+await writeFile("answer.wav", encodeWav(reply));
+```
+
+Use `voice.stream({stream, sampleRate: 16000})` to process successive utterances.
+Consume `transcript`, `reply`, `audio` and `turnEnd` events in order.
+Call `voice.interrupt()` to cancel. The agent finishes its answer before audio
+playback starts. For live capture, relay audio through your authenticated backend.
+
+- [API and limits](https://github.com/ANAMASGARD/gnani-openai-agents-js/blob/main/docs/api.md)
+- [Design](https://github.com/ANAMASGARD/gnani-openai-agents-js/blob/main/docs/architecture.md)
+- [Test evidence](https://github.com/ANAMASGARD/gnani-openai-agents-js/blob/main/docs/validation.md)
+- [Development](https://github.com/ANAMASGARD/gnani-openai-agents-js/blob/main/CONTRIBUTING.md)
+
+MIT licensed. Maintained by Gaurav Chaudhary.
