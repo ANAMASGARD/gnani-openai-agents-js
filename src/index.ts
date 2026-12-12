@@ -16,4 +16,13 @@ export {
   type SpeechTransport,
 } from "./tts.js";
 export type { AudioClip, PCMFormat, SpeechOptions, Transcript } from "./types.js";
+export {
+  GnaniVoicePipeline,
+  type GnaniVoicePipelineOptions,
+  type SpeechRecognizer,
+  type SpeechSynthesizer,
+  type VoiceEvent,
+  type VoiceInput,
+  type VoiceResult,
+} from "./voice-pipeline.js";
 export { TIMBRE_VOICES } from "./voices.js";

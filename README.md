@@ -32,3 +32,9 @@ for realtime input. Close the readable stream to finish the turn.
 Use `new GnaniTTS({model: "timbre-v3.0", voice: "Shivani", transport: "sse"})`.
 Iterate `tts.stream(text)` for progressive mono PCM16 playback or use
 `await tts.synthesize(text, "wav")` for a file. `TIMBRE_VOICES` lists voices by model.
+
+## Voice agents
+
+Create one `GnaniVoicePipeline({agent, stt, tts})` per conversation. The constructor
+uses a private memory session and a tracing-disabled runner by default. Supply an
+explicit model on every agent, including handoff targets. See the [examples](examples/README.md).
