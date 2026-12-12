@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - Connect Evon v3.5 to the OpenAI Agents SDK through Chat Completions.
 - Transcribe buffered and realtime speech with Prisma v2.5 and v3.0.

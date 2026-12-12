@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { encodeWav } from "gnani-openai-agents";
+import { encodeWav } from "gnani-agents";
 export async function verifyAudio(stream, label, sampleRate = 24000) {
   const chunks = [];
   for await (const chunk of stream) {

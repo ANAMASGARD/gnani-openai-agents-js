@@ -3,7 +3,7 @@
 Test host on 12 December 2026 was Fedora Linux 44, x86_64. npm 11.21.3 on
 Node 24.24.0 built the package with TypeScript 7.0.2 and tsdown 0.23.10.
 The source targets ES2022. All tested installations used the same local
-registry archive. Public npm installation is pending publication.
+registry archive. Recheck public installs after each release.
 
 ## Installers
 
@@ -48,7 +48,7 @@ Install the listed tools on PATH. Use Node 24 in the repository.
 npm ci
 npm run check
 npm pack
-npm run test:compat -- ./gnani-openai-agents-0.1.0.tgz
+npm run test:compat -- ./gnani-agents-0.1.0.tgz
 ```
 
 Optional trailing arguments select `minimum`, `npm`, `pnpm`, `yarn`, `pnp`,

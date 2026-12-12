@@ -4,7 +4,7 @@ import { expect, it } from "vitest";
 import { PACKAGE_NAME } from "../../src/index.js";
 
 it("loads without credentials and exposes the expected SDK interfaces", () => {
-  expect(PACKAGE_NAME).toBe("gnani-openai-agents");
+  expect(PACKAGE_NAME).toBe("gnani-agents");
   const speech = createGnani({ apiKey: "offline" });
   for (const method of [
     Agent,

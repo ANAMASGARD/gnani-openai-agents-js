@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { Agent, MemorySession, Runner, tool } from "@openai/agents";
-import { createGnaniEvonModel } from "gnani-openai-agents";
+import { createGnaniEvonModel } from "gnani-agents";
 import { z } from "zod";
 import { check } from "./live.mjs";
 

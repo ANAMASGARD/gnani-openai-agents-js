@@ -6,7 +6,7 @@ import {
   GnaniSTT,
   GnaniTTS,
   GnaniVoicePipeline,
-} from "gnani-openai-agents";
+} from "gnani-agents";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   const token = process.env.VOICE_RELAY_TOKEN;

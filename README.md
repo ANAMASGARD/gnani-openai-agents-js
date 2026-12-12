@@ -1,4 +1,4 @@
-# Gnani OpenAI Agents JS
+# Gnani Agents for JavaScript and TypeScript
 
 Use Evon v3.5 with the OpenAI Agents SDK, transcribe speech with Prisma, and
 generate audio with Timbre. The three adapters work independently or together
@@ -13,26 +13,17 @@ in a turn-based voice agent. This is an independent server-side integration.
 ## Install
 
 Use Node 22.12 or newer, Bun or Deno. ESM and CommonJS builds include TypeScript
-declarations. Before public release, build a local archive and install it in your app.
+declarations. If you used the previous distribution, switch your dependency
+and imports to `gnani-agents`. The model APIs are unchanged.
+
+Choose one command for your project.
 
 ```sh
-# In this checkout, using Node 24
-npm ci
-npm run build
-npm pack
-
-# In the consuming project, using the archive path
-npm install /path/to/gnani-openai-agents-0.1.0.tgz @openai/agents@^0.23.2 zod@^4.6.7
-```
-
-Once version 0.1.0 is available on npm, choose one of these commands.
-
-```sh
-npm install gnani-openai-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
-pnpm add gnani-openai-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
-yarn add gnani-openai-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
-bun add gnani-openai-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
-deno add npm:gnani-openai-agents@0.1.0 npm:@openai/agents@^0.23.2 npm:zod@^4.6.7
+npm install gnani-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
+pnpm add gnani-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
+yarn add gnani-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
+bun add gnani-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
+deno add npm:gnani-agents@0.1.0 npm:@openai/agents@^0.23.2 npm:zod@^4.6.7
 ```
 
 See the [tested runtimes and Deno permissions](https://github.com/ANAMASGARD/gnani-openai-agents-js/blob/main/docs/compatibility.md).
@@ -45,7 +36,7 @@ pass `createGnaniModelProvider()` to a Runner and select `model: "evon-v3.5"`.
 
 ```js
 import { Agent, Runner } from "@openai/agents";
-import { createGnaniEvonModel } from "gnani-openai-agents";
+import { createGnaniEvonModel } from "gnani-agents";
 
 const agent = new Agent({ name: "Tutor", model: await createGnaniEvonModel() });
 const runner = new Runner({ tracingDisabled: true });
@@ -81,7 +72,7 @@ import {
   GnaniSTT,
   GnaniTTS,
   GnaniVoicePipeline,
-} from "gnani-openai-agents";
+} from "gnani-agents";
 
 const voice = new GnaniVoicePipeline({
   agent: new Agent({ name: "Tutor", model: await createGnaniEvonModel() }),

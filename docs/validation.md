@@ -1,4 +1,7 @@
-# Validation of the 0.1.0 candidate
+# Validation of the original 0.1.0 build
+
+The results and digest below belong to the original distribution before the
+rename. The `gnani-agents` archive has its own digest and must be tested separately.
 
 Checked on 12 December 2026. The tested package source is
 [2b8a9d3](https://github.com/ANAMASGARD/gnani-openai-agents-js/commit/2b8a9d36f9485ec693bd5877410652cdffc8a8a8).
@@ -54,7 +57,7 @@ establish word error rates, accent quality or pronunciation across the catalog.
   No key, real conversations or generated audio are included in the package.
 - Scope excludes exhaustive voice and language permutations, every compressed
   format, physical microphone devices, telephony and long-duration load tests.
-  Public npm installation, provenance and publication remain unverified.
+  This report covers the prepublication checks.
 
 ## Reproduce on a server
 
@@ -74,8 +77,8 @@ installers. Avoid running the two approaches concurrently. See
 
 ```sh
 npm pack
-GNANI_LIVE_TESTS=1 npm run test:compat -- ./gnani-openai-agents-0.1.0.tgz
-sha256sum gnani-openai-agents-0.1.0.tgz
+GNANI_LIVE_TESTS=1 npm run test:compat -- ./gnani-agents-0.1.0.tgz
+sha256sum gnani-agents-0.1.0.tgz
 ```
 
 To retain synthetic WAVs for independent listening in standalone tests,

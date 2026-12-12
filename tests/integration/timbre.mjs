@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { GnaniTTS } from "gnani-openai-agents";
+import { GnaniTTS } from "gnani-agents";
 import { verifyAudio } from "./audio.mjs";
 import { check, pause } from "./live.mjs";
 

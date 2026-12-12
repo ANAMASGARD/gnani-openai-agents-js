@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { GnaniSTT, GnaniTTS } from "gnani-openai-agents";
+import { GnaniSTT, GnaniTTS } from "gnani-agents";
 import { check, pause } from "./live.mjs";
 
 for (const transport of ["sse", "websocket"]) {

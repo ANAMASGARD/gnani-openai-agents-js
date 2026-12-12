@@ -6,7 +6,7 @@ import {
   GnaniSTT,
   GnaniTTS,
   GnaniVoicePipeline,
-} from "gnani-openai-agents";
+} from "gnani-agents";
 
 const mode = process.argv[2] ?? "agent";
 const stt = new GnaniSTT();

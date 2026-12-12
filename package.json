@@ -1,7 +1,7 @@
 {
-  "name": "gnani-openai-agents",
+  "name": "gnani-agents",
   "version": "0.1.0",
-  "description": "Gnani Evon, Prisma and Timbre for the OpenAI Agents SDK",
+  "description": "Gnani AI integration for the OpenAI Agents SDK",
   "main": "./dist/index.cjs",
   "scripts": {
     "build": "tsdown",

@@ -1,5 +1,5 @@
 import { Agent, Runner, tool } from "@openai/agents";
-import { createGnaniEvonModel } from "gnani-openai-agents";
+import { createGnaniEvonModel } from "gnani-agents";
 import { z } from "zod";
 
 const model = await createGnaniEvonModel();

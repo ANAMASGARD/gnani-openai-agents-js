@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { Agent, Runner } from "@openai/agents";
-import { createGnaniEvonModel, GnaniSTT, GnaniTTS } from "gnani-openai-agents";
+import { createGnaniEvonModel, GnaniSTT, GnaniTTS } from "gnani-agents";
 import { verifyAudio } from "./audio.mjs";
 import { check, pause } from "./live.mjs";
 

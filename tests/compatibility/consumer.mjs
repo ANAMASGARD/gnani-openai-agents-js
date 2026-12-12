@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { Agent, Runner } from "@openai/agents";
+import { createGnaniEvonModel, GnaniSTT, GnaniTTS, GnaniVoicePipeline } from "gnani-agents";
 import { createGnani } from "gnani-ai";
-import { createGnaniEvonModel, GnaniSTT, GnaniTTS, GnaniVoicePipeline } from "gnani-openai-agents";
 
 const apiKey = "offline";
 const baseURL = process.argv[2];

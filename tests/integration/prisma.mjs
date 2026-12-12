@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { GnaniSTT } from "gnani-openai-agents";
+import { GnaniSTT } from "gnani-agents";
 import { question, source } from "./fixtures.mjs";
 import { check, pause } from "./live.mjs";
 

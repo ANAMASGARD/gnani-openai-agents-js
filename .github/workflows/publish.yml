@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
-          archives=(./gnani-openai-agents-*.tgz)
+          archives=(./gnani-agents-*.tgz)
           [[ ${#archives[@]} -eq 1 && -f "${archives[0]}" ]]
           printf '%s  %s\n' "$EXPECTED" "${archives[0]}" | sha256sum --check -
           npm publish "${archives[0]}" --registry=https://registry.npmjs.org/ --access public --provenance --ignore-scripts

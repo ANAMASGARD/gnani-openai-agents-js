@@ -1,6 +1,6 @@
 # API reference
 
-All imports come from `gnani-openai-agents`. Keep the key on the server, in
+All imports come from `gnani-agents`. Keep the key on the server, in
 `GNANI_API_KEY` or the `apiKey` option. Install `@openai/agents` and `zod` as
 peers in your app. For JavaScript and TypeScript usage see the [examples](../examples/README.md).
 

@@ -25,16 +25,12 @@ try {
     { cwd, stdio: "inherit" },
   );
   for (const statement of [
-    "import * as pkg from 'gnani-openai-agents';",
-    "const pkg=require('gnani-openai-agents');",
+    "import * as pkg from 'gnani-agents';",
+    "const pkg=require('gnani-agents');",
   ]) {
     execFileSync(
       process.execPath,
-      [
-        "-e",
-        statement +
-          "if(pkg.PACKAGE_NAME!=='gnani-openai-agents') throw Error('Unexpected exports')",
-      ],
+      ["-e", statement + "if(pkg.PACKAGE_NAME!=='gnani-agents') throw Error('Unexpected exports')"],
       { cwd, stdio: "inherit" },
     );
   }

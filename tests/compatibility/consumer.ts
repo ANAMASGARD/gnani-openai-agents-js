@@ -6,7 +6,7 @@ import {
   GnaniVoicePipeline,
   type SpeechFile,
   type VoiceResult,
-} from "gnani-openai-agents";
+} from "gnani-agents";
 
 async function checkTypes() {
   const apiKey = "offline";

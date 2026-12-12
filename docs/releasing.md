@@ -1,11 +1,11 @@
-# Releasing gnani-openai-agents
+# Releasing gnani-agents
 
 There is no automatic publish on push, tag creation or package build.
-The 0.1.0 candidate is unpublished. See the [validated digest](validation.md).
+Use the digest for the package name and commit you intend to publish.
 
 1. Start from a clean main commit with green CI. Follow the
    [packed acceptance steps](validation.md). Keep the archive that passed.
-   Inspect `tar -tzf gnani-openai-agents-0.1.0.tgz` and record its SHA-256.
+   Inspect `tar -tzf gnani-agents-0.1.0.tgz` and record its SHA-256.
    Stop on any failed model, transport, consumer check or digest mismatch.
 2. Check the npm name again. A registry 404 does not reserve it. Confirm
    the publishing identity and access using `npm whoami`. If a first

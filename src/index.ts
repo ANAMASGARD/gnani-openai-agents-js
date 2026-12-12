@@ -1,4 +1,4 @@
-export const PACKAGE_NAME = "gnani-openai-agents";
+export const PACKAGE_NAME = "gnani-agents";
 export { encodeWav } from "./audio.js";
 export { GnaniSpeechError } from "./errors.js";
 export {
