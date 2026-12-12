@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+*.wav
+*.pcm
+*.mp3
+.env*
+!.env.example
+*.log
+.DS_Store
