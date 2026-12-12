@@ -8,3 +8,15 @@ export function timeout(value = 60000): number {
     throw new RangeError("timeoutMs must be a positive 32-bit integer");
   return value;
 }
+
+import { createGnani } from "gnani-ai";
+import type { SpeechOptions } from "./types.js";
+export function speechClient({ apiKey, client }: SpeechOptions) {
+  if (client && apiKey !== undefined) throw new Error("Configure either client or apiKey");
+  return client ?? createGnani({ apiKey: key(apiKey) });
+}
+export function deadline(ms: number, signal?: AbortSignal) {
+  signal?.throwIfAborted();
+  const timer = AbortSignal.timeout(ms);
+  return signal ? AbortSignal.any([signal, timer]) : timer;
+}

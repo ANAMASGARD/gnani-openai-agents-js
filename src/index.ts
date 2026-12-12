@@ -1,7 +1,11 @@
 export const PACKAGE_NAME = "gnani-openai-agents";
+export { encodeWav } from "./audio.js";
+export { GnaniSpeechError } from "./errors.js";
 export {
   createGnaniEvonModel,
   createGnaniModelProvider,
   EVON_MODEL,
   type EvonOptions,
 } from "./llm.js";
+export { GnaniSTT, type GnaniSTTOptions } from "./stt.js";
+export type { AudioClip, PCMFormat, SpeechOptions, Transcript } from "./types.js";

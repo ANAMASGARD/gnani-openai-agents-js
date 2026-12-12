@@ -19,3 +19,10 @@ const runner = new Runner({ tracingDisabled: true });
 const result = await runner.run(agent, "What is the capital of Japan?");
 console.log(result.finalOutput);
 ```
+
+## Prisma
+
+`new GnaniSTT({model: "prisma-v3.0", options: {language_code: "indic-auto"}})`
+accepts raw mono PCM16. Use `await stt.transcribe({data, sampleRate: 16000})`
+for clips up to 30 seconds. Iterate `stt.stream(readable, {sampleRate: 16000})`
+for realtime input. Close the readable stream to finish the turn.
