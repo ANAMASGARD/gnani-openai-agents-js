@@ -1,0 +1,48 @@
+name: Publish to npm
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 of the tarball that passed the authenticated model tests
+        type: string
+        required: true
+      live_verified:
+        description: All live model, transport and voice checks passed for this archive
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: npm-publication
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main' && inputs.live_verified
+    uses: ./.github/workflows/compatibility.yml
+  publish:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-${{ github.sha }}
+      - name: Verify the live-tested digest and publish the validated archive
+        env:
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          archives=(./gnani-openai-agents-*.tgz)
+          [[ ${#archives[@]} -eq 1 && -f "${archives[0]}" ]]
+          printf '%s  %s\n' "$EXPECTED" "${archives[0]}" | sha256sum --check -
+          npm publish "${archives[0]}" --registry=https://registry.npmjs.org/ --access public --provenance --ignore-scripts
