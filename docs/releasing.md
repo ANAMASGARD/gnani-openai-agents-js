@@ -1,28 +1,26 @@
-# Releasing gnani-agents
+# Releasing Gnani Agents
 
-There is no automatic publish on push, tag creation or package build.
-Use the digest for the package name and commit you intend to publish.
+`gnani-agents` is the primary npm package. `gnani-openai-agents` remains
+available for existing applications. Both 0.1.0 archives are already public
+and immutable. Subsequent releases use one implementation. The longer
+package re-exports the primary package and pins its exact version.
 
-1. Start from a clean main commit with green CI. Follow the
-   [packed acceptance steps](validation.md). Keep the archive that passed.
-   Inspect `tar -tzf gnani-agents-0.1.0.tgz` and record its SHA-256.
-   Stop on any failed model, transport, consumer check or digest mismatch.
-2. Check the npm name again. A registry 404 does not reserve it. Confirm
-   the publishing identity and access using `npm whoami`. If a first
-   publication requires an authenticated maintainer, follow the current
-   [npm publication instructions](https://docs.npmjs.com/cli/v11/commands/npm-publish/)
-   with account 2FA and the verified .tgz as input. Keep npm credentials out of GitHub.
-3. When npm allows it, configure
-   [Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) for
-   `ANAMASGARD/gnani-openai-agents-js`, workflow `publish.yml`, environment
-   `npm`. Register it when ready to publish because validation can expire.
-4. For an OIDC release, manually dispatch **Publish to npm** on main with the
-   verified digest and the live-test confirmation. Review the commit and
-   artifact before approving the protected npm environment. The validation
-   job builds and tests on the selected commit. The only job with an OIDC
-   permission downloads the same run's archive and enforces the entered
-   digest before uploading. Never publish a version twice.
-5. After the registry reports success, verify the registry integrity and
-   download the exact version in clean consumers with all five installers.
-   Compare bytes, repeat the consumer checks and verify provenance. Only then
-   tag the validated commit and create the corresponding GitHub release.
+1. Bump the version once in `package.json` and update `package-lock.json`.
+   CI checks both names on every push to main. Publishing requires a separate
+   release approval.
+2. Run **Packed consumers** on that same green commit. Download its two
+   archives and `SHA256SUMS`. Check the hashes with `sha256sum --check SHA256SUMS`
+   and inspect both archives. Run the [live checks](validation.md) with the
+   primary archive. The workflow also tests both archives installed together,
+   including export identity and ESM and CommonJS declarations.
+3. Both packages use [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)
+   for `ANAMASGARD/gnani-openai-agents-js`, workflow `publish.yml`, protected
+   environment `npm`. Keep npm credentials out of GitHub.
+4. Manually dispatch **Publish to npm** on the verified main commit with
+   both digests and the live-test confirmation. Review the commit and
+   artifacts before approving the deployment. Only the publishing job can
+   obtain an OIDC token. It checks both hashes before publishing the primary
+   package followed by the compatibility package.
+5. The two registry writes are separate. If one fails, inspect the registry
+   before retrying. Never replace a published version. Verify each public
+   download, its provenance and its installation before tagging a release.

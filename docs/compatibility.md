@@ -47,8 +47,9 @@ Install the listed tools on PATH. Use Node 24 in the repository.
 ```sh
 npm ci
 npm run check
-npm pack
-npm run test:compat -- ./gnani-agents-0.1.0.tgz
+npm run pack:pair
+npm run test:pack -- .
+npm run test:compat -- ./gnani-agents-*.tgz
 ```
 
 Optional trailing arguments select `minimum`, `npm`, `pnpm`, `yarn`, `pnp`,

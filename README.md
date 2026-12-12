@@ -13,8 +13,10 @@ in a turn-based voice agent. This is an independent server-side integration.
 ## Install
 
 Use Node 22.12 or newer, Bun or Deno. ESM and CommonJS builds include TypeScript
-declarations. If you used the previous distribution, switch your dependency
-and imports to `gnani-agents`. The model APIs are unchanged.
+declarations. Use `gnani-agents` for new projects. Existing applications can
+keep installing and importing `gnani-openai-agents`. Both names use this
+repository and the same Gnani APIs. Future releases of the longer name will
+load the matching version of `gnani-agents`.
 
 Choose one command for your project.
 

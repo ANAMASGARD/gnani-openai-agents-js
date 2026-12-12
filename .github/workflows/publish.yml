@@ -6,6 +6,10 @@ on:
         description: SHA-256 of the tarball that passed the authenticated model tests
         type: string
         required: true
+      compat_sha256:
+        description: SHA-256 of the matching gnani-openai-agents archive
+        type: string
+        required: true
       live_verified:
         description: All live model, transport and voice checks passed for this archive
         type: boolean
@@ -36,13 +40,16 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: npm-${{ github.sha }}
-      - name: Verify the live-tested digest and publish the validated archive
+      - name: Verify and publish the primary and compatibility packages
         env:
-          EXPECTED: ${{ inputs.sha256 }}
+          PRIMARY: ${{ inputs.sha256 }}
+          COMPAT: ${{ inputs.compat_sha256 }}
         run: |
           set -euo pipefail
-          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
-          archives=(./gnani-agents-*.tgz)
-          [[ ${#archives[@]} -eq 1 && -f "${archives[0]}" ]]
-          printf '%s  %s\n' "$EXPECTED" "${archives[0]}" | sha256sum --check -
-          npm publish "${archives[0]}" --registry=https://registry.npmjs.org/ --access public --provenance --ignore-scripts
+          [[ "$PRIMARY" =~ ^[a-f0-9]{64}$ && "$COMPAT" =~ ^[a-f0-9]{64}$ ]]
+          archives=(./gnani-agents-*.tgz ./gnani-openai-agents-*.tgz)
+          [[ ${#archives[@]} -eq 2 && -f "${archives[0]}" && -f "${archives[1]}" ]]
+          printf '%s  %s\n' "$PRIMARY" "${archives[0]}" "$COMPAT" "${archives[1]}" | sha256sum --check --strict
+          for archive in "${archives[@]}"; do
+            npm publish "$archive" --registry=https://registry.npmjs.org/ --access public --provenance --ignore-scripts
+          done

@@ -14,6 +14,7 @@
     "check:package": "publint --strict",
     "check:types": "attw --pack . --profile node16",
     "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run check:examples && npm run check:package && npm run check:types && npm pack --dry-run",
+    "pack:pair": "node scripts/pack-pair.mjs",
     "test:pack": "node scripts/check-pack.mjs",
     "test:live": "node tests/integration/evon.mjs && node tests/integration/prisma.mjs && node tests/integration/timbre.mjs && node tests/integration/voice.mjs",
     "check:examples": "tsc -p examples",

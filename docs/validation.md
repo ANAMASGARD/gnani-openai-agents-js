@@ -77,10 +77,21 @@ installers. Avoid running the two approaches concurrently. See
 
 ```sh
 npm pack
-GNANI_LIVE_TESTS=1 npm run test:compat -- ./gnani-agents-0.1.0.tgz
-sha256sum gnani-agents-0.1.0.tgz
+GNANI_LIVE_TESTS=1 npm run test:compat -- ./gnani-agents-*.tgz
+sha256sum gnani-agents-*.tgz
 ```
 
 To retain synthetic WAVs for independent listening in standalone tests,
 set `GNANI_OUTPUT_DIR` to an existing private directory outside the checkout.
 Review failures before repeating requests. Normal CI has no live credentials.
+
+## First short-name publication
+
+[CI for 1ea392c](https://github.com/ANAMASGARD/gnani-openai-agents-js/actions/runs/48992444299)
+and [packed consumer tests](https://github.com/ANAMASGARD/gnani-openai-agents-js/actions/runs/48992445159)
+passed. The [public gnani-agents 0.1.0 archive](https://www.npmjs.com/package/gnani-agents/v/0.1.0)
+matched the CI artifact byte for byte. Its SHA-256 is
+`2cc5cb67e7a6cb64a40f17195125e88a4b6ee0cd5072b396f401155f3aa8f1ac`.
+The initial publication used npm CLI authentication. Its 27 live checks
+passed on the packed npm install. The original 0.1.0 JavaScript builds
+and declarations match after substituting the package name.
