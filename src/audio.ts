@@ -40,3 +40,38 @@ export function encodeWav(clip: AudioClip): Uint8Array {
   file.set(data, 44);
   return file;
 }
+
+/** Hold only an incomplete sample (or a partial format signature at startup). */
+export async function* pcmChunks(input: AsyncIterable<Uint8Array>) {
+  let pending: Uint8Array = new Uint8Array();
+  let started = false;
+  for await (const chunk of input) {
+    if (!chunk.length) continue;
+    const data = pending.length ? joinBytes([pending, chunk]) : chunk;
+    if (!started) {
+      if (data.length < 4) {
+        pending = data;
+        continue;
+      }
+      const tag = String.fromCharCode(...data.subarray(0, 4));
+      if (["RIFF", "OggS", "fLaC"].includes(tag) || tag.startsWith("ID3"))
+        throw new Error("Expected raw PCM");
+      started = true;
+    }
+    const end = data.length - (data.length % 2);
+    pending = data.slice(end);
+    yield data.subarray(0, end);
+  }
+  if (pending.length % 2 || (!started && !pending.length))
+    throw new Error("Empty or incomplete PCM");
+  if (pending.length) yield pending;
+}
+export function joinBytes(chunks: Uint8Array[]): Uint8Array {
+  const result = new Uint8Array(chunks.reduce((size, chunk) => size + chunk.length, 0));
+  let offset = 0;
+  for (const chunk of chunks) {
+    result.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return result;
+}

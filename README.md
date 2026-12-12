@@ -26,3 +26,9 @@ console.log(result.finalOutput);
 accepts raw mono PCM16. Use `await stt.transcribe({data, sampleRate: 16000})`
 for clips up to 30 seconds. Iterate `stt.stream(readable, {sampleRate: 16000})`
 for realtime input. Close the readable stream to finish the turn.
+
+## Timbre
+
+Use `new GnaniTTS({model: "timbre-v3.0", voice: "Shivani", transport: "sse"})`.
+Iterate `tts.stream(text)` for progressive mono PCM16 playback or use
+`await tts.synthesize(text, "wav")` for a file. `TIMBRE_VOICES` lists voices by model.

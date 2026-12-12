@@ -1,3 +1,5 @@
+import { createGnani } from "gnani-ai";
+import type { SpeechOptions } from "./types.js";
 export function key(value?: string): string {
   const result = (value ?? process.env.GNANI_API_KEY)?.trim();
   if (!result) throw new Error("Set GNANI_API_KEY or pass apiKey on the server.");
@@ -9,8 +11,6 @@ export function timeout(value = 60000): number {
   return value;
 }
 
-import { createGnani } from "gnani-ai";
-import type { SpeechOptions } from "./types.js";
 export function speechClient({ apiKey, client }: SpeechOptions) {
   if (client && apiKey !== undefined) throw new Error("Configure either client or apiKey");
   return client ?? createGnani({ apiKey: key(apiKey) });

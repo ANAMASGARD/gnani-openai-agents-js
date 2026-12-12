@@ -8,4 +8,12 @@ export {
   type EvonOptions,
 } from "./llm.js";
 export { GnaniSTT, type GnaniSTTOptions } from "./stt.js";
+export {
+  GnaniTTS,
+  type GnaniTTSOptions,
+  type SpeechFile,
+  type SpeechFormat,
+  type SpeechTransport,
+} from "./tts.js";
 export type { AudioClip, PCMFormat, SpeechOptions, Transcript } from "./types.js";
+export { TIMBRE_VOICES } from "./voices.js";
