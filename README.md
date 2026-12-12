@@ -4,3 +4,18 @@ Independent TypeScript integration for the OpenAI Agents SDK. This repository bu
 `gnani-openai-agents` npm package for server-side JavaScript and TypeScript.
 
 See the [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [development instructions](CONTRIBUTING.md).
+
+## Evon
+
+Set `GNANI_API_KEY` on your server. Use the returned model on an agent, or
+pass `createGnaniModelProvider()` to a Runner and select `model: "evon-v3.5"`.
+
+```js
+import { Agent, Runner } from "@openai/agents";
+import { createGnaniEvonModel } from "gnani-openai-agents";
+
+const agent = new Agent({ name: "Tutor", model: await createGnaniEvonModel() });
+const runner = new Runner({ tracingDisabled: true });
+const result = await runner.run(agent, "What is the capital of Japan?");
+console.log(result.finalOutput);
+```

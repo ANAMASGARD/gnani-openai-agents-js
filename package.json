@@ -14,7 +14,8 @@
     "check:package": "publint --strict",
     "check:types": "attw --pack . --profile node16",
     "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run check:package && npm run check:types && npm pack --dry-run",
-    "test:pack": "node scripts/check-pack.mjs"
+    "test:pack": "node scripts/check-pack.mjs",
+    "test:live": "node tests/integration/evon.mjs"
   },
   "repository": {
     "type": "git",

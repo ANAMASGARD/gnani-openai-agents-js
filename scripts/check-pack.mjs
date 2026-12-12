@@ -19,6 +19,8 @@ try {
       "--no-audit",
       "--no-fund",
       join(cwd, file),
+      "@openai/agents@^0.23.2",
+      "zod@^4.6.7",
     ],
     { cwd, stdio: "inherit" },
   );
