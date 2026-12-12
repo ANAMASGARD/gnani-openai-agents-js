@@ -25,12 +25,7 @@ try {
   };
   writeFileSync(join(compatibility, "package.json"), JSON.stringify(manifest, null, 2));
   copyFileSync("LICENSE", join(compatibility, "LICENSE"));
-  writeFileSync(
-    join(compatibility, "README.md"),
-    "# Gnani Agents\n\nKeep existing imports from `gnani-openai-agents`. This package loads the " +
-      "matching version of [gnani-agents](https://www.npmjs.com/package/gnani-agents). " +
-      "Use `gnani-agents` for new projects.\n",
-  );
+  copyFileSync("README.md", join(compatibility, "README.md"));
   const dist = join(compatibility, "dist");
   mkdirSync(dist);
   for (const file of ["index.mjs", "index.d.mts", "index.d.cts"]) {

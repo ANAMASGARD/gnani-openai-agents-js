@@ -1,3 +1,5 @@
+![Gnani × OpenAI Agent SDK](https://raw.githubusercontent.com/ANAMASGARD/gnani-openai-agents-js/main/docs/assets/gnani-agents-banner.png)
+
 # Gnani Agents for JavaScript and TypeScript
 
 Use Evon v3.5 with the OpenAI Agents SDK, transcribe speech with Prisma, and
@@ -15,17 +17,17 @@ in a turn-based voice agent. This is an independent server-side integration.
 Use Node 22.12 or newer, Bun or Deno. ESM and CommonJS builds include TypeScript
 declarations. Use `gnani-agents` for new projects. Existing applications can
 keep installing and importing `gnani-openai-agents`. Both names use this
-repository and the same Gnani APIs. Future releases of the longer name will
-load the matching version of `gnani-agents`.
+repository and the same Gnani APIs. Starting with 0.1.1, the longer name
+loads the matching version of `gnani-agents`.
 
 Choose one command for your project.
 
 ```sh
-npm install gnani-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
-pnpm add gnani-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
-yarn add gnani-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
-bun add gnani-agents@0.1.0 @openai/agents@^0.23.2 zod@^4.6.7
-deno add npm:gnani-agents@0.1.0 npm:@openai/agents@^0.23.2 npm:zod@^4.6.7
+npm install gnani-agents@0.1.1 @openai/agents@^0.23.2 zod@^4.6.7
+pnpm add gnani-agents@0.1.1 @openai/agents@^0.23.2 zod@^4.6.7
+yarn add gnani-agents@0.1.1 @openai/agents@^0.23.2 zod@^4.6.7
+bun add gnani-agents@0.1.1 @openai/agents@^0.23.2 zod@^4.6.7
+deno add npm:gnani-agents@0.1.1 npm:@openai/agents@^0.23.2 npm:zod@^4.6.7
 ```
 
 See the [tested runtimes and Deno permissions](https://github.com/ANAMASGARD/gnani-openai-agents-js/blob/main/docs/compatibility.md).
